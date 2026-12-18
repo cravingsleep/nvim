@@ -18,25 +18,45 @@ return {
 
       -- C
       'clangd',
+
+      -- TypeScript / JavaScript
+      'tsc',
+      'eslint',
     },
+    automatic_enable = { exclude = { 'vtsls' } },
   },
   dependencies = {
     { 'mason-org/mason.nvim', version = '2.3.1', opts = {} },
     { 'neovim/nvim-lspconfig', version = '2.11.0' },
   },
-  init = function()
-    -- install formatters since lspconfig can not do them all
+  config = function(_, opts)
+    -- TypeScript 7 ships the native language server as tsc. The pinned
+    -- nvim-lspconfig only has tsgo, so reuse its TypeScript project detection.
+    local tsgo = vim.lsp.config.tsgo
+    vim.lsp.config('tsc', {
+      cmd = { 'tsc', '--lsp', '--stdio' },
+      filetypes = tsgo.filetypes,
+      root_dir = tsgo.root_dir,
+    })
+
+    require('mason-lspconfig').setup(opts)
+
+    -- Install formatters that aren't managed by mason-lspconfig.
     local registry = require('mason-registry')
-    local wanted_tools = { 'ruff', 'clang-format', 'gdtoolkit' }
-
-    for _, tool in ipairs(wanted_tools) do
-      local pkg = registry.get_package(tool)
-      if not pkg:is_installed() then
-        print('Mason: installing ' .. tool .. '...')
-        pkg:install()
+    registry.refresh(vim.schedule_wrap(function(ok)
+      if not ok then
+        return
       end
-    end
 
+      for _, tool in ipairs({ 'ruff', 'clang-format', 'gdtoolkit', 'prettierd' }) do
+        if not registry.is_installed(tool) then
+          print('Mason: installing ' .. tool .. '...')
+          registry.get_package(tool):install()
+        end
+      end
+    end))
+  end,
+  init = function()
     vim.keymap.set('n', '<leader>r', vim.lsp.buf.rename, { noremap = true })
 
     -- turn on clippy for rust
@@ -48,23 +68,12 @@ return {
       },
     })
 
-    vim.lsp.config('vtsls', {
-      settings = {
-        typescript = {
-          tsserver = {
-            experimental = {
-              enableProjectDiagnostics = true,
-            },
-          },
-        },
-      },
-    })
-
     -- Prefer Xcode's toolchain so SourceKit can resolve Xcode/macros consistently.
     local xcode_developer_dir = '/Applications/Xcode.app/Contents/Developer'
     vim.lsp.config('sourcekit', {
       cmd = { 'xcrun', 'sourcekit-lsp' },
       cmd_env = { DEVELOPER_DIR = xcode_developer_dir },
+      filetypes = { 'swift' },
     })
     vim.lsp.enable('sourcekit')
 
