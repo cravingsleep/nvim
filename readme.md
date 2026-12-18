@@ -113,12 +113,12 @@ See the [keymaps](./keymap.md#file-tree)
 ### LSP
 
 LSPs are managed by [mason-lspconfig](https://github.com/mason-org/mason-lspconfig.nvim/tree/main) which ensures the correct LSPs are
-installed and automatically enables them. It also manages packages for formatters too.
+installed and automatically enables them. Formatter packages are installed separately through Mason.
 
 The languages that come ready to go with pre-installed LSPs and formatters are:
 - rust
 - python
-- typescript
+- TypeScript and TSX (TypeScript 7's native `tsc` for LSP, `prettierd` for formatting; Node.js and npm required for installation)
 
 The actual work for communicating with the LSP and reporting the diagnostics is done by the built-int `vim.lsp`.
 
