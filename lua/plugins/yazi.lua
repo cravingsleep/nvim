@@ -1,6 +1,6 @@
 return {
   'mikavilpas/yazi.nvim',
-  version = '13.9.0',
+  version = '14.0.2',
   event = 'VeryLazy',
   dependencies = {
     { 'nvim-lua/plenary.nvim', lazy = true, commit = DepsCommits.plenary },

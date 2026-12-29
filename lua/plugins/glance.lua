@@ -1,6 +1,6 @@
 return {
   'dnlhc/glance.nvim',
-  commit = 'bf86d8b79dce808e65fdb6e9269d0b4ed6d2eefc',
+  commit = '5a8eab1c1c48bfa19a33b556328a3c553138366e',
   cmd = 'Glance',
   opts = {
     detached = true,

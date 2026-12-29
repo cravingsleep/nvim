@@ -1,6 +1,6 @@
 return {
   'lewis6991/gitsigns.nvim',
-  commit = '5be654f2232c10ddcad19c1607a67b6b4b78fc29',
+  commit = 'af9d944f1975414b5642cc189fb80af65f04d547',
   opts = {
     on_attach = function(bufnr)
       local gitsigns = require('gitsigns')

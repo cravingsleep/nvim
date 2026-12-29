@@ -1,6 +1,6 @@
 return {
   'mason-org/mason-lspconfig.nvim',
-  commit = '67029ccdac1ef8941e13b826417bc0ffac24cc86',
+  commit = '761d376b5fbe6b21f659432ffadc1205c660176c',
   opts = {
     ensure_installed = {
       -- Lua
@@ -27,7 +27,7 @@ return {
   },
   dependencies = {
     { 'mason-org/mason.nvim', version = '2.3.1', opts = {} },
-    { 'neovim/nvim-lspconfig', version = '2.11.0' },
+    { 'neovim/nvim-lspconfig', version = '2.14.0' },
   },
   config = function(_, opts)
     -- TypeScript 7 ships the native language server as tsc. The pinned
