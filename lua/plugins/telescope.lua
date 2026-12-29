@@ -18,7 +18,7 @@ return {
       function()
         require('telescope.builtin').find_files({
           hidden = true,
-          file_ignore_patterns = { '%.git/', '%.uid$', '%.png$', '%.tres$', '%.tscn$' },
+          file_ignore_patterns = { '%.git/', '%.uid$', '%.png$', '%.tres$', '%.tscn$', '%.import$' },
         })
       end,
       { noremap = true },
