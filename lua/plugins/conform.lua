@@ -1,6 +1,6 @@
 return {
   'stevearc/conform.nvim',
-  commit = '016802de402556da54c36bd7359b441266b01cdd',
+  commit = 'd016443b1275c990cb7b278777e1129ee403191f',
   event = { 'BufWritePre' },
   cmd = { 'ConformInfo' },
   keys = {
@@ -24,8 +24,12 @@ return {
       eslint_d = {
         cwd = function(_, ctx)
           return vim.fs.root(ctx.dirname, {
-            'eslint.config.js', 'eslint.config.mjs', 'eslint.config.cjs',
-            'eslint.config.ts', 'eslint.config.mts', 'eslint.config.cts',
+            'eslint.config.js',
+            'eslint.config.mjs',
+            'eslint.config.cjs',
+            'eslint.config.ts',
+            'eslint.config.mts',
+            'eslint.config.cts',
           })
         end,
         require_cwd = true,

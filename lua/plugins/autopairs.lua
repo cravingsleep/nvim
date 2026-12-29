@@ -1,6 +1,6 @@
 return {
   'windwp/nvim-autopairs',
-  commit = '7b9923abad60b903ece7c52940e1321d39eccc79',
+  commit = 'f44225babc62e66ab77e4a9ab3af5223cbe518e4',
   event = 'InsertEnter',
   config = true,
 }

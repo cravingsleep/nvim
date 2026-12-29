@@ -1,5 +1,5 @@
 return {
   'windwp/nvim-ts-autotag',
-  commit = '88c1453db4ba7dd24131086fe51fdf74e587d275',
+  commit = 'dbecc3dacf47cfb6a68c444fc2243034986a61ee',
   config = true,
 }

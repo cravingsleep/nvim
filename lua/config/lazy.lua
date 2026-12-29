@@ -40,9 +40,9 @@ vim.opt.smartcase = true
 vim.opt.clipboard = 'unnamedplus'
 -- highlight the yanked text for a short time afterwards
 vim.api.nvim_create_autocmd('TextYankPost', {
-  callback = function() vim.highlight.on_yank({ higroup = 'IncSearch', timeout = 150 }) end,
+  callback = function() vim.hl.hl_op({ higroup = 'IncSearch', timeout = 150 }) end,
 })
--- disable netrw so we can use neotree instead
+-- disable netrw so we can use yazi instead
 vim.g.loaded_netrw = 1
 vim.g.loaded_netrwPlugin = 1
 -- enable 24 bit colour
@@ -92,7 +92,7 @@ require('lazy').setup({
   },
   -- Configure any other settings here. See the documentation for more details.
   -- colorscheme that will be used when installing plugins.
-  install = { colorscheme = { 'dracula' } },
+  install = { colorscheme = { 'catppuccin' } },
   -- automatically check for plugin updates
   checker = { enabled = true },
   performance = {

@@ -1,6 +1,6 @@
 return {
   'nvim-telescope/telescope.nvim',
-  commit = '427b576c16792edad01a92b89721d923c19ad60f',
+  commit = '1e1bab730218eaf97fce743be3f56e51075928ac',
   dependencies = { 'nvim-lua/plenary.nvim', commit = DepsCommits.plenary },
   opts = {
     defaults = {
@@ -18,7 +18,7 @@ return {
       function()
         require('telescope.builtin').find_files({
           hidden = true,
-          file_ignore_patterns = { '%.git/' },
+          file_ignore_patterns = { '%.git/', '%.uid$', '%.png$', '%.tres$', '%.tscn$' },
         })
       end,
       { noremap = true },

@@ -1,6 +1,6 @@
 return {
   'rachartier/tiny-code-action.nvim',
-  commit = '0d040ed81f7953118b81cd12681fcdfcac069803',
+  commit = '91a9c32228e9a7761d241023d9ebb9d11d8fb10d',
   dependencies = {
     { 'nvim-lua/plenary.nvim', commit = DepsCommits.plenary },
   },
